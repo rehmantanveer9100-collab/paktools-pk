@@ -700,25 +700,38 @@
     }
   }
 
-  // 5. WIFI SPEED TEST
+  // 5. WIFI SPEED TEST (Warm-up + Accurate Ping & Download)
   async function runSpeedTest() {
     const btn = document.getElementById("speedBtn");
     const st = document.getElementById("speedStatus");
     btn.disabled = true;
-    st.textContent = "Testing Ping...";
+    document.getElementById("pingVal").textContent = "--";
+    document.getElementById("downVal").textContent = "--";
+    document.getElementById("qualityVal").textContent = "--";
+
     try {
-      const t0 = performance.now();
+      st.textContent = "Connecting to Cloudflare...";
       await fetch("https://speed.cloudflare.com/__down?bytes=0&t=" + Date.now(), { cache: "no-store" });
-      const ping = Math.round(performance.now() - t0);
+
+      st.textContent = "Testing Ping...";
+      const pings = [];
+      for (let i = 0; i < 3; i++) {
+        const t0 = performance.now();
+        await fetch("https://speed.cloudflare.com/__down?bytes=0&t=" + Date.now() + "-" + i, { cache: "no-store" });
+        pings.push(performance.now() - t0);
+      }
+      const ping = Math.round(Math.min(...pings));
       document.getElementById("pingVal").textContent = ping + " ms";
 
-      st.textContent = "Testing Download Speed (5 MB sample)...";
-      const bytes = 5000000;
+      st.textContent = "Testing Download Speed...";
+      const chunk = 2000000;
       const d0 = performance.now();
-      const resp = await fetch("https://speed.cloudflare.com/__down?bytes=" + bytes + "&t=" + Date.now(), { cache: "no-store" });
-      await resp.arrayBuffer();
+      await Promise.all([
+        fetch("https://speed.cloudflare.com/__down?bytes=" + chunk + "&t=" + Date.now() + "-a", { cache: "no-store" }).then(r => r.arrayBuffer()),
+        fetch("https://speed.cloudflare.com/__down?bytes=" + chunk + "&t=" + Date.now() + "-b", { cache: "no-store" }).then(r => r.arrayBuffer())
+      ]);
       const secs = Math.max(0.05, (performance.now() - d0) / 1000);
-      const mbps = ((bytes * 8) / (1000 * 1000) / secs).toFixed(2);
+      const mbps = ((chunk * 2 * 8) / (1000 * 1000) / secs).toFixed(2);
 
       document.getElementById("downVal").textContent = mbps;
       let q = "Slow";
