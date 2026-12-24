@@ -58,7 +58,6 @@
       min-height: 100vh;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -115,7 +114,6 @@
       transform: translateY(-1px);
     }
 
-    /* Main Container */
     .wrap {
       max-width: 1080px;
       margin: 0 auto;
@@ -173,7 +171,6 @@
 
     .search-box input:focus { border-color: var(--primary); }
 
-    /* Tool Tabs */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -206,7 +203,6 @@
       box-shadow: 0 8px 20px var(--primary-soft);
     }
 
-    /* Tool Panel with smooth entrance */
     .tool-panel {
       display: none;
       background: var(--surface);
@@ -352,7 +348,6 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Printable Bill Styling */
     @media print {
       header, .ad-slot, .hero, .tabs, .no-print, .toast { display: none !important; }
       body { background: #fff !important; color: #000 !important; }
@@ -435,7 +430,6 @@
       <button class="tab-btn" data-tool="ai" data-keywords="ai assistant help" onclick="switchTool('ai')">🤖 AI Assistant</button>
     </div>
 
-    <!-- 1. COURIER TRACKING -->
     <section class="tool-panel active" id="panel-courier">
       <div class="panel-head">
         <h2>All Pakistan Courier Tracking</h2>
@@ -466,7 +460,6 @@
       </div>
     </section>
 
-    <!-- 2. SALARY TAX -->
     <section class="tool-panel" id="panel-tax">
       <div class="panel-head">
         <h2>Pakistan Monthly Salary Tax Estimator</h2>
@@ -488,7 +481,6 @@
       <div class="result-box" id="taxResult">Enter salary aur calculate dabayein.</div>
     </section>
 
-    <!-- 3. PRINTABLE BILL ESTIMATOR -->
     <section class="tool-panel" id="panel-bill">
       <div class="panel-head">
         <h2>Utility Bill Estimator &amp; Printable Receipt</h2>
@@ -528,7 +520,6 @@
       </div>
     </section>
 
-    <!-- 4. LIVE GOLD & CURRENCY -->
     <section class="tool-panel" id="panel-gold">
       <div class="panel-head">
         <h2>Live Gold &amp; Currency Rates (Auto-Update)</h2>
@@ -550,7 +541,6 @@
       <div class="result-box" id="goldResult">Loading live rates...</div>
     </section>
 
-    <!-- 5. REAL WIFI SPEED TEST -->
     <section class="tool-panel" id="panel-wifi">
       <div class="panel-head">
         <h2>Real-Time WiFi Speed Test</h2>
@@ -564,7 +554,6 @@
       <div class="result-box" id="speedResult">Ping: -- ms | Download: -- Mbps | Status: Ready</div>
     </section>
 
-    <!-- 6. AGE CALCULATOR -->
     <section class="tool-panel" id="panel-age">
       <div class="panel-head">
         <h2>Age Calculator</h2>
@@ -582,7 +571,6 @@
       <div class="result-box" id="ageResult">Date of birth select karein.</div>
     </section>
 
-    <!-- 7. QR GENERATOR -->
     <section class="tool-panel" id="panel-qr">
       <div class="panel-head">
         <h2>QR Code Generator</h2>
@@ -602,7 +590,6 @@
       </div>
     </section>
 
-    <!-- 8. AI ASSISTANT -->
     <section class="tool-panel" id="panel-ai">
       <div class="panel-head">
         <h2>PakTools Quick Assistant</h2>
@@ -675,7 +662,6 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tool === toolKey));
       document.querySelectorAll(".tool-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${toolKey}`));
 
-      // Har click par different color (tool base + rotate on repeated click)
       const base = TOOL_THEME_MAP[toolKey] ?? 0;
       const nextIdx = (base === lastThemeIdx) ? (base + 1) % THEMES.length : base;
       applyThemeByIndex(nextIdx);
@@ -705,7 +691,6 @@
       showToast("Tool link copied!");
     }
 
-    // Courier
     const COURIER_URLS = {
       tcs: "https://www.tcsexpress.com/track/",
       leopards: "https://leopardscourier.com/tracking",
@@ -751,7 +736,6 @@
         `Number "${num}" copy ho gaya aur ${comp.toUpperCase()} ka official tracking page open kar diya gaya hai. `;
     }
 
-    // Tax
     function calcTax() {
       const sal = Number(document.getElementById("monthlySalary").value || 0);
       const annual = sal * 12;
@@ -769,7 +753,6 @@
         `<strong>Estimated Net Take-Home:</strong> PKR ${net.toLocaleString()}`;
     }
 
-    // Printable Bill
     function generateBillReceipt() {
       const disco = document.getElementById("discoCompany").value;
       const ref = document.getElementById("refNumber").value.trim() || "NOT-PROVIDED";
@@ -811,7 +794,6 @@
       window.open(map[disco] || "https://bill.pitc.com.pk/", "_blank", "noopener");
     }
 
-    // Live Gold & Currency
     async function fetchLiveGoldRates() {
       const box = document.getElementById("goldResult");
       box.textContent = "Fetching live USD/PKR & gold spot rates...";
@@ -849,7 +831,6 @@
         `<small style="color:var(--muted);">Source: ${liveRateState.source}</small>`;
     }
 
-    // Real WiFi Speed Test
     async function runSpeedTest() {
       const btn = document.getElementById("speedBtn");
       const bar = document.getElementById("speedBar");
@@ -866,7 +847,7 @@
         bar.style.width = "55%";
         res.textContent = `Ping: ${ping} ms | Downloading test packet...`;
 
-        const bytes = 10_000_000; // 10 MB
+        const bytes = 10_000_000;
         const dlStart = performance.now();
         const r = await fetch(`https://speed.cloudflare.com/__down?bytes=${bytes}`, { cache: "no-store" });
         const buf = await r.arrayBuffer();
@@ -910,7 +891,6 @@
       document.getElementById("aiResult").textContent = reply;
     }
 
-    // Init
     renderHistory();
     recalcGoldFromInputs();
     if (location.hash) {
@@ -920,4 +900,3 @@
   </script>
 </body>
 </html>
-S
