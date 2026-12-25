@@ -1,836 +1,238 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PakTools.pk — All-in-One Pakistan Online Tools</title>
-  <meta name="description" content="PakTools.pk: Free online Pakistani tools including Courier Tracking (TCS, Leopards, PostEx, M&P), Salary Tax Calculator, Electricity Bill Estimator & Print, Live Gold & Currency Rates, WiFi Speed Test, Age Calculator, and QR Code Generator." />
-  <meta name="keywords" content="PakTools, TCS tracking, Leopards tracking, PostEx tracking, Pakistan salary tax calculator, electricity bill calculator, gold rate Pakistan, WiFi speed test, QR generator" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://paktools.pk/" />
-  <meta property="og:title" content="PakTools.pk — All-in-One Pakistan Online Tools" />
-  <meta property="og:description" content="Fast, free, mobile-friendly utility tools built for Pakistan." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://paktools.pk/" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "PakTools.pk",
-    "url": "https://paktools.pk/",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any"
-  }
-  </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    :root {
-      --primary: #be123c;
-      --primary-dark: #9f1239;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 14px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-    }
-    [data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-alt: #0f172a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; transition: background 0.2s, color 0.2s; }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 12px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    }
-    .nav-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; }
-    .pill {
-      background: rgba(255,255,255,0.2);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav-btn {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .nav-btn:hover { background: rgba(255,255,255,0.3); }
-
-    .container { max-width: 1040px; margin: 0 auto; padding: 20px 16px 60px; }
-    .ad-slot {
-      border: 1.5px dashed var(--border);
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 14px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-bottom: 22px;
-    }
-    .hero { text-align: center; margin-bottom: 22px; }
-    .hero h1 { font-size: 2rem; color: var(--primary); margin-bottom: 6px; }
-    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 14px; font-size: 0.96rem; }
-    .search-box {
-      width: 100%;
-      max-width: 440px;
-      padding: 12px 16px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-      box-shadow: var(--shadow);
-    }
-    .search-box:focus { border-color: var(--primary); }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 20px 0 24px;
-    }
-    .tab-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .tab-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .card-header h2 { color: var(--primary); font-size: 1.4rem; }
-    .tool-panel { display: none; }
-    .tool-panel.active { display: block; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--muted); }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-
-    .btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .btn:hover { background: var(--primary-dark); }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-
-    .result-box {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-    }
-    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-    }
-    .stat .val { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
-    .stat .lbl { font-size: 0.78rem; color: var(--muted); }
-
-    .history-list { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .history-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    #qrCanvasWrap {
-      display: flex;
-      justify-content: center;
-      margin: 16px 0;
-      padding: 16px;
-      background: #fff;
-      border-radius: 12px;
-      width: fit-content;
-    }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 200;
-    }
-    .toast.show { opacity: 1; }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 20px 10px 40px;
-      border-top: 1px solid var(--border);
-    }
-
-    @media print {
-      header, .ad-slot, .hero, .tabs, .no-print, footer, .toast { display: none !important; }
-      body { background: #fff; color: #000; }
-      .card { box-shadow: none; border: none; padding: 0; }
-      .tool-panel { display: none !important; }
-      #panel-bill { display: block !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PakTools: Courier Tracking, Tax, Bijli Bill, Gold Rate</title>
+<meta name="description" content="Free Pakistani online tools: courier tracking, salary tax 2026-27, electricity bill estimate, gold and dollar rate, speed test, age calculator, QR generator.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--p:#be123c;--bg:#f8fafc;--s:#fff;--a:#f1f5f9;--t:#0f172a;--m:#5b6678;--b:#e2e8f0}
+[data-theme=dark]{--bg:#0f172a;--s:#1e293b;--a:#0f172a;--t:#f1f5f9;--m:#a5b4c8;--b:#334155}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+body{background:var(--bg);color:var(--t);line-height:1.55}
+header{background:var(--p);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.2rem}
+header button{background:rgba(255,255,255,.2);color:#fff;border:0;padding:7px 14px;border-radius:20px;cursor:pointer}
+main{max-width:920px;margin:auto;padding:20px 14px}
+h1{text-align:center;color:var(--p);font-size:1.6rem}
+h2{color:var(--p);margin-bottom:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+nav button{background:var(--s);color:var(--t);border:1.5px solid var(--b);padding:9px 14px;border-radius:20px;font-weight:600;cursor:pointer}
+nav button.on{background:var(--p);border-color:var(--p);color:#fff}
+.card{display:none;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:20px}
+.card.on{display:block}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{font-size:.85rem;font-weight:600;color:var(--m);display:block}
+input,select{width:100%;padding:10px;margin-top:4px;border:1.5px solid var(--b);border-radius:10px;background:var(--a);color:var(--t);font-size:1rem}
+.btn{background:var(--p);color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;margin:12px 6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.stat{border:1px solid var(--b);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.3rem;color:var(--p)}
+.note{font-size:.83rem;color:var(--m);margin-top:12px}
+details{margin-top:14px;border-top:1px solid var(--b);padding-top:10px}
+summary{cursor:pointer;font-weight:600}
+ol{padding-left:20px;margin-top:6px}
+table{width:100%;margin-top:14px;border-collapse:collapse}
+td{padding:6px 0;border-bottom:1px solid var(--b)}td:last-child{text-align:right;font-weight:600}
+#qr{background:#fff;padding:16px;width:fit-content;margin-top:14px;border-radius:10px}
+footer{max-width:920px;margin:auto;padding:14px;color:var(--m);font-size:.85rem}
+@media print{header,nav,h1,footer,details,.np{display:none!important}body,.card{background:#fff;color:#000;border:0}}
+</style>
 </head>
 <body>
+<header><span>PakTools</span><button onclick="dark()">Light / Dark</button></header>
+<main>
+<h1>Pakistan ke free online tools</h1>
+<nav id="nav"></nav>
 
-<header>
-  <div class="nav-wrap">
-    <div class="brand">
-      PakTools.pk
-      <span class="pill">Multan &amp; PK</span>
-      <span class="pill" id="themeLabel">Theme: Crimson Rose</span>
-    </div>
-    <div class="nav-actions">
-      <button class="nav-btn" type="button" onclick="switchTool('courier')">Tools</button>
-      <button class="nav-btn" type="button" onclick="switchTool('ai')">AI Assistant</button>
-      <button class="nav-btn" type="button" onclick="randomTheme()">Random Color</button>
-      <button class="nav-btn" type="button" onclick="toggleDark()" id="darkBtn">Dark Mode</button>
-    </div>
-  </div>
-</header>
+<section class="card" id="courier"><h2>Courier tracking</h2>
+<div class="g"><label>Company<select id="co"></select></label>
+<label>Tracking / CN number<input id="cn" autocomplete="off"></label></div>
+<button class="btn" onclick="track()">Number copy karo aur official site kholo</button>
+<div id="cres" class="note" role="status"></div><div id="hist"></div></section>
 
-<main class="container">
-  <div class="ad-slot no-print">
-    <strong>AdSense Banner Space (728x90 Responsive)</strong><br>
-    Domain &amp; AdSense approval ke baad yahan apna ad script paste karein.
-  </div>
+<section class="card" id="tax"><h2>Salary tax 2026-27</h2>
+<label>Mahana salary (PKR)<input id="sal" type="number" min="0" value="120000" oninput="tax()"></label>
+<div class="stats" id="tres"></div>
+<p class="note">Tax year 2027 (July 2026 se June 2027) ke salaried slabs. Yeh andaza hai; allowances aur tax credits shamil nahi.</p></section>
 
-  <section class="hero">
-    <h1>All-in-One Pakistan Online Tools</h1>
-    <p>Courier tracking, salary tax, printable utility bills, live gold &amp; currency rates, real-time WiFi speed test, age calculator, QR generator &amp; AI assistant.</p>
-    <input type="text" id="toolSearch" class="search-box" placeholder="Tool search karein (e.g. tcs, bijli, gold, wifi, tax, qr)..." oninput="filterTabs(this.value)" />
-  </section>
+<section class="card" id="bill"><h2>Bijli bill estimate (ghar)</h2>
+<div class="g np">
+<label>Company<select id="disco" onchange="bill()"><option>MEPCO</option><option>LESCO</option><option>IESCO</option><option>FESCO</option><option>GEPCO</option><option>PESCO</option><option>HESCO</option><option>SEPCO</option><option>QESCO</option><option>K-Electric</option></select></label>
+<label>Category<select id="cat" onchange="bill()"><option value="u">Unprotected</option><option value="p">Protected (6 mahine 200 units tak)</option></select></label>
+<label>Units<input id="units" type="number" min="0" value="250" oninput="bill()"></label>
+<label>Sanctioned load (kW)<input id="kw" type="number" min="1" value="1" oninput="bill()"></label>
+<label>FPA / adjustment (Rs, bill se dekhein)<input id="fpa" type="number" value="0" oninput="bill()"></label>
+<label>Naam / reference<input id="who" oninput="bill()"></label></div>
+<div id="bres"></div>
+<button class="btn np" onclick="window.print()">Print / PDF save karo</button>
+<p class="note">Sirf andaza, asal bill nahi. TV fee, surcharges aur doosre adjustments alag ho sakte hain. Rates 2026 schedule ke hain.</p></section>
 
-  <nav class="tabs" id="tabNav">
-    <button class="tab-btn active" type="button" data-tool="courier" onclick="switchTool('courier')">Courier Tracking</button>
-    <button class="tab-btn" type="button" data-tool="tax" onclick="switchTool('tax')">Salary Tax</button>
-    <button class="tab-btn" type="button" data-tool="bill" onclick="switchTool('bill')">Bill Estimator &amp; Print</button>
-    <button class="tab-btn" type="button" data-tool="gold" onclick="switchTool('gold')">Gold &amp; Currency</button>
-    <button class="tab-btn" type="button" data-tool="wifi" onclick="switchTool('wifi')">WiFi Speed Test</button>
-    <button class="tab-btn" type="button" data-tool="age" onclick="switchTool('age')">Age Calculator</button>
-    <button class="tab-btn" type="button" data-tool="qr" onclick="switchTool('qr')">QR Generator</button>
-    <button class="tab-btn" type="button" data-tool="ai" onclick="switchTool('ai')">AI Assistant</button>
-  </nav>
+<section class="card" id="gold"><h2>Gold aur dollar rate</h2>
+<p id="gst" class="note" role="status">Rate aa raha hai…</p>
+<div class="stats" id="gres"></div>
+<div class="g" style="margin-top:14px">
+<label>Tola<input id="qty" type="number" min="0" step="0.1" value="1" oninput="gold()"></label>
+<label>USD amount<input id="usd" type="number" min="0" value="100" oninput="gold()"></label>
+<label>Local bazar farq per tola (Rs, + ya −)<input id="prem" type="number" value="0" oninput="gold()"></label></div>
+<button class="btn" onclick="rates()">Rate refresh karo</button>
+<p class="note">Yeh international spot gold aur market dollar rate se nikala gaya andaza hai. Sarafa bazar ka rate is se mukhtalif hota hai. Khareedne se pehle dukan se confirm karein.</p></section>
 
-  <!-- 1. COURIER TRACKING -->
-  <section id="panel-courier" class="card tool-panel active">
-    <div class="card-header">
-      <h2>Pakistan Courier Tracking</h2>
-      <button class="btn btn-outline no-print" type="button" onclick="shareTool('courier')" style="margin-top:0">Share Tool</button>
-    </div>
-    <div class="grid">
-      <div>
-        <label for="courierSelect">Select Courier Company</label>
-        <select id="courierSelect">
-          <option value="tcs">TCS Express</option>
-          <option value="leopards">Leopards Courier</option>
-          <option value="postex">PostEx</option>
-          <option value="mnp">M&amp;P Express</option>
-          <option value="trax">Trax Logistics</option>
-          <option value="pakpost">Pakistan Post</option>
-        </select>
-      </div>
-      <div>
-        <label for="trackingInput">Tracking / Consignment Number</label>
-        <input type="text" id="trackingInput" placeholder="e.g. 779123456789" />
-      </div>
-    </div>
-    <button class="btn" type="button" onclick="trackCourier()">Track Package (Official Portal)</button>
-    <button class="btn btn-outline" type="button" onclick="copyTracking()">Copy Number</button>
-    <div id="courierResult" class="result-box" style="display:none;"></div>
-    <div style="margin-top:14px;">
-      <label>Recent Searches</label>
-      <ul class="history-list" id="trackHistory"></ul>
-    </div>
-  </section>
+<section class="card" id="speed"><h2>Internet speed test</h2>
+<button class="btn" id="sbtn" onclick="speed()">Test shuru karo</button>
+<p id="sst" class="note" role="status"></p>
+<div class="stats"><div class="stat"><b id="ping">--</b>Ping (ms)</div><div class="stat"><b id="down">--</b>Download (Mbps)</div></div>
+<p class="note">Test taqreeban 10 MB tak data use karta hai.</p></section>
 
-  <!-- 2. SALARY TAX -->
-  <section id="panel-tax" class="card tool-panel">
-    <div class="card-header">
-      <h2>Pakistan Salary Tax Calculator</h2>
-      <button class="btn btn-outline no-print" type="button" onclick="shareTool('tax')" style="margin-top:0">Share Tool</button>
-    </div>
-    <div class="grid">
-      <div>
-        <label for="monthlySalary">Monthly Gross Salary (PKR)</label>
-        <input type="number" id="monthlySalary" value="120000" min="0" oninput="calcTax()" />
-      </div>
-    </div>
-    <button class="btn" type="button" onclick="calcTax()">Calculate Tax</button>
-    <div class="stat-grid" id="taxResults"></div>
-    <p style="font-size:0.8rem; color:var(--muted); margin-top:12px;">
-      Estimate based on standard Pakistan salaried individual slabs (Annual up to 600k = 0%, 600k-1.2M = 5%, 1.2M-2.2M = 15%, 2.2M-3.2M = 25%, 3.2M-4.1M = 30%, above 4.1M = 35%).
-    </p>
-  </section>
+<section class="card" id="age"><h2>Age calculator</h2>
+<label>Date of birth<input id="dob" type="date" value="2000-01-01" onchange="age()"></label>
+<div class="stats" id="ares"></div></section>
 
-  <!-- 3. BILL ESTIMATOR & PRINT -->
-  <section id="panel-bill" class="card tool-panel">
-    <div class="card-header">
-      <h2>Electricity Bill Estimator &amp; Printable Receipt</h2>
-      <button class="btn btn-outline no-print" type="button" onclick="shareTool('bill')" style="margin-top:0">Share Tool</button>
-    </div>
-    <div class="grid no-print">
-      <div>
-        <label for="billCompany">Utility Company</label>
-        <select id="billCompany" onchange="calcBill()">
-          <option value="MEPCO (Multan)">MEPCO (Multan)</option>
-          <option value="LESCO (Lahore)">LESCO (Lahore)</option>
-          <option value="IESCO (Islamabad)">IESCO (Islamabad)</option>
-          <option value="K-Electric (Karachi)">K-Electric (Karachi)</option>
-          <option value="FESCO (Faisalabad)">FESCO (Faisalabad)</option>
-          <option value="GEPCO (Gujranwala)">GEPCO (Gujranwala)</option>
-        </select>
-      </div>
-      <div>
-        <label for="billName">Customer Name / Ref No.</label>
-        <input type="text" id="billName" placeholder="e.g. Abdul Rehman / 12-15111-..." oninput="calcBill()" />
-      </div>
-      <div>
-        <label for="billUnits">Units Consumed (kWh)</label>
-        <input type="number" id="billUnits" value="250" min="0" oninput="calcBill()" />
-      </div>
-      <div>
-        <label for="billTax">Extra Taxes / FPA (PKR)</label>
-        <input type="number" id="billTax" value="450" min="0" oninput="calcBill()" />
-      </div>
-    </div>
-    <div class="no-print">
-      <button class="btn" type="button" onclick="calcBill()">Update Bill</button>
-      <button class="btn btn-outline" type="button" onclick="window.print()">Print / Save PDF</button>
-    </div>
-    <div id="billReceipt" class="result-box"></div>
-  </section>
-
-  <!-- 4. GOLD & CURRENCY -->
-  <section id="panel-gold" class="card tool-panel">
-    <div class="card-header">
-      <h2>Gold Rate &amp; USD to PKR Converter</h2>
-      <button class="btn btn-outline no-print" type="button" onclick="shareTool('gold')" style="margin-top:0">Share Tool</button>
-    </div>
-    <div class="grid">
-      <div>
-        <label for="usdRate">USD to PKR Rate</label>
-        <input type="number" id="usdRate" value="278.5" step="0.1" oninput="recalcGold()" />
-      </div>
-      <div>
-        <label for="goldTola">24K Gold Rate per Tola (PKR)</label>
-        <input type="number" id="goldTola" value="285000" step="500" oninput="recalcGold()" />
-      </div>
-      <div>
-        <label for="usdAmount">Convert USD to PKR</label>
-        <input type="number" id="usdAmount" value="100" min="0" oninput="recalcGold()" />
-      </div>
-      <div>
-        <label for="goldQty">Calculate Gold Weight (Tola)</label>
-        <input type="number" id="goldQty" value="1" step="0.1" min="0" oninput="recalcGold()" />
-      </div>
-    </div>
-    <button class="btn" type="button" onclick="fetchLiveRates()">Fetch Live Rates</button>
-    <span id="rateStatus" style="font-size:0.85rem; color:var(--muted); margin-left:10px;"></span>
-    <div class="stat-grid" id="goldResults"></div>
-  </section>
-
-  <!-- 5. WIFI SPEED TEST -->
-  <section id="panel-wifi" class="card tool-panel">
-    <div class="card-header">
-      <h2>Real-Time WiFi Speed Test</h2>
-      <button class="btn btn-outline no-print" type="button" onclick="shareTool('wifi')" style="margin-top:0">Share Tool</button>
-    </div>
-    <p style="color:var(--muted); font-size:0.92rem; margin-bottom:10px;">
-      Cloudflare global CDN servers se live Ping (ms) aur Download speed (Mbps) check karein.
-    </p>
-    <button class="btn" type="button" id="speedBtn" onclick="runSpeedTest()">Start Speed Test</button>
-    <div id="speedStatus" style="margin-top:12px; font-weight:600; color:var(--primary);"></div>
-    <div class="stat-grid">
-      <div class="stat"><div class="val" id="pingVal">--</div><div class="lbl">Ping (ms)</div></div>
-      <div class="stat"><div class="val" id="downVal">--</div><div class="lbl">Download (Mbps)</div></div>
-      <div class="stat"><div class="val" id="qualityVal">--</div><div class="lbl">Connection Quality</div></div>
-    </div>
-  </section>
-
-  <!-- 6. AGE CALCULATOR -->
-  <section id="panel-age" class="card tool-panel">
-    <div class="card-header">
-      <h2>Exact Age Calculator</h2>
-      <button class="btn btn-outline no-print" type="button" onclick="shareTool('age')" style="margin-top:0">Share Tool</button>
-    </div>
-    <div class="grid">
-      <div>
-        <label for="dobInput">Date of Birth</label>
-        <input type="date" id="dobInput" value="2000-01-01" onchange="calcAge()" />
-      </div>
-    </div>
-    <button class="btn" type="button" onclick="calcAge()">Calculate Age</button>
-    <div class="stat-grid" id="ageResults"></div>
-  </section>
-
-  <!-- 7. QR GENERATOR -->
-  <section id="panel-qr" class="card tool-panel">
-    <div class="card-header">
-      <h2>QR Code Generator</h2>
-      <button class="btn btn-outline no-print" type="button" onclick="shareTool('qr')" style="margin-top:0">Share Tool</button>
-    </div>
-    <label for="qrText">Enter URL, Text, Phone, or WiFi Info</label>
-    <input type="text" id="qrText" value="https://paktools.pk" placeholder="Type anything..." />
-    <div>
-      <button class="btn" type="button" onclick="makeQR()">Generate QR Code</button>
-      <button class="btn btn-outline" type="button" onclick="downloadQR()">Download PNG</button>
-    </div>
-    <div id="qrCanvasWrap"></div>
-  </section>
-
-  <!-- 8. AI ASSISTANT -->
-  <section id="panel-ai" class="card tool-panel">
-    <div class="card-header">
-      <h2>PakTools AI Assistant</h2>
-      <button class="btn btn-outline no-print" type="button" onclick="shareTool('ai')" style="margin-top:0">Share Tool</button>
-    </div>
-    <label for="aiPrompt">Apna sawal likhein (e.g. "TCS track kaise karoon?", "bill print", "gold rate", "wifi speed")</label>
-    <textarea id="aiPrompt" rows="3" placeholder="Ask anything about PakTools..."></textarea>
-    <button class="btn" type="button" onclick="answerAssistant()">Ask Assistant</button>
-    <div id="aiResult" class="result-box" style="margin-top:14px;">Assalam-o-Alaikum! Main aapki help ke liye tayyar hoon. Kisi bhi tool ke bare mein poochhein.</div>
-  </section>
+<section class="card" id="qrt"><h2>QR code generator</h2>
+<label>Type<select id="mode" onchange="qr()"><option value="t">Link / Text</option><option value="w">WiFi</option></select></label>
+<div id="ft"><label>Link ya text<input id="qtext" oninput="qr()"></label></div>
+<div id="fw" class="g"><label>WiFi name<input id="ssid" oninput="qr()"></label><label>Password<input id="pass" oninput="qr()"></label><label>Security<select id="sec" onchange="qr()"><option value="WPA">WPA / WPA2 / WPA3</option><option value="nopass">Open</option></select></label></div>
+<div id="qr"></div><button class="btn" onclick="dl()">PNG download</button></section>
 </main>
-
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
 <footer>
-  &copy; 2026 <strong>PakTools.pk</strong> — Built for Pakistan. All tools run fast &amp; free in your browser.
+<details><summary>Privacy aur disclaimer</summary><p>Aap ka salary, bill, age aur WiFi data isi browser mein rehta hai. Courier history aur gold farq sirf aap ke device par save hote hain. Rates, speed test aur QR library ke liye bahar ki services (gold-api.com, open.er-api.com, Cloudflare) istemal hoti hain. PakTools kisi courier, FBR ya bijli company ki official website nahi. Tamam hisab andaza hain.</p></details>
+<p>© 2026 PakTools</p>
 </footer>
 
 <script>
-  const TOOL_THEMES = {
-    courier: { color: "#be123c", dark: "#9f1239", name: "Crimson Rose" },
-    tax:     { color: "#1d4ed8", dark: "#1e40af", name: "Royal Blue" },
-    bill:    { color: "#b45309", dark: "#92400e", name: "Amber Gold" },
-    gold:    { color: "#047857", dark: "#065f46", name: "Emerald Green" },
-    wifi:    { color: "#0369a1", dark: "#075985", name: "Ocean Cyan" },
-    age:     { color: "#6d28d9", dark: "#5b21b6", name: "Deep Violet" },
-    qr:      { color: "#0f766e", dark: "#115e59", name: "Teal Spark" },
-    ai:      { color: "#4338ca", dark: "#3730a3", name: "Indigo Pulse" }
-  };
+const $=id=>document.getElementById(id);
+const rs=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
+const stat=(v,l)=>`<div class="stat"><b>${v}</b>${l}</div>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+const TOOLS=[
+["courier","Courier tracking","#be123c",["Company chunein","Tracking number likhein aur button dabayein","Official site par number paste karke Track dabayein"]],
+["tax","Salary tax","#1d4ed8",["Mahana gross salary likhein","Mahana aur salana tax foran nazar aayega"]],
+["bill","Bijli bill","#92400e",["Company aur category chunein (purane bill par likhi hoti hai)","Units, load aur FPA likhein","Print / PDF dabayein"]],
+["gold","Gold & dollar","#047857",["Page kholte hi rate aa jata hai","Tola ya dollar ki miqdar likhein","Apne shehar ke sarafa rate se farq ho to farq wala box bharein"]],
+["speed","Speed test","#0369a1",["Doosri downloads band karein","Test shuru karo dabayein"]],
+["age","Age","#6d28d9",["Date of birth chunein","Umar aur agli salgirah dekhein"]],
+["qrt","QR code","#0f766e",["Link/Text ya WiFi chunein","Maloomat likhein","Phone se scan karke check karein, phir download karein"]]];
+
+function show(k){
+  if(!TOOLS.some(t=>t[0]===k))k="courier";
+  TOOLS.forEach(t=>{$(t[0]).classList.toggle("on",t[0]===k);$("n-"+t[0]).classList.toggle("on",t[0]===k);if(t[0]===k)document.documentElement.style.setProperty("--p",t[2])});
+  history.replaceState(null,"","#"+(k==="qrt"?"qr":k));
+}
+TOOLS.forEach(([k,n,c,steps])=>{
+  const b=document.createElement("button");b.id="n-"+k;b.textContent=n;b.onclick=()=>show(k);$("nav").append(b);
+  $(k).insertAdjacentHTML("beforeend",`<details><summary>Istemal ka tareeqa</summary><ol>${steps.map(s=>`<li>${s}</li>`).join("")}</ol></details>`);
+});
+function dark(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";save("pt_theme",h.dataset.theme)}
+
+const CO={TCS:"https://www.tcsexpress.com/",Leopards:"https://www.leopardscourier.com/",PostEx:"https://postex.pk/tracking","M&P":"https://www.mulphilog.com/",Trax:"https://sonic.pk/tracking","Pakistan Post":"https://ep.gov.pk/"};
+Object.keys(CO).forEach(n=>$("co").add(new Option(n,n)));
+function track(){
+  const c=$("co").value,id=$("cn").value.trim();
+  if(!/^[A-Za-z0-9-]{5,30}$/.test(id)){$("cres").textContent="Sahi tracking number likhein (5 se 30 huroof ya hindsay).";return}
+  navigator.clipboard?.writeText(id).catch(()=>{});
+  window.open(CO[c],"_blank","noopener");
+  $("cres").innerHTML=`Number <b>${esc(id)}</b>. Official site par paste karein. <a style="color:var(--p)" target="_blank" rel="noopener" href="${CO[c]}">${esc(c)} ki site kholein</a>`;
+  save("pt_tracks",[{c,id},...load("pt_tracks",[]).filter(h=>h.id!==id&&h.c)].slice(0,5));hist();
+}
+function hist(){
+  $("hist").innerHTML="";
+  load("pt_tracks",[]).filter(h=>h.c).forEach(h=>{const b=document.createElement("button");b.className="btn";b.textContent=h.c+": "+h.id;b.onclick=()=>{$("co").value=h.c;$("cn").value=h.id};$("hist").append(b)});
+}
+
+function tax(){
+  const m=Math.max(0,+$("sal").value||0),y=m*12;
+  const S=[[7e6,1424000,.35],[56e5,976000,.32],[41e5,541000,.29],[32e5,316000,.25],[22e5,116000,.20],[12e5,6000,.11],[6e5,0,.01]];
+  const s=S.find(x=>y>x[0]),t=s?s[1]+(y-s[0])*s[2]:0;
+  $("tres").innerHTML=stat(rs(t/12),"Mahana tax")+stat(rs(m-t/12),"Haath mein salary")+stat(rs(t),"Salana tax");
+}
+
+function bill(){
+  const u=Math.max(0,+$("units").value||0),kw=Math.max(1,+$("kw").value||1),fpa=+$("fpa").value||0;
+  const prot=$("cat").value==="p"&&u<=200;
+  let energy,fc;
+  if(prot){energy=Math.min(u,100)*10.54+Math.max(0,u-100)*13.01;fc=u<=100?200:300}
+  else{const s=[[100,22.44,275],[200,28.91,300],[300,33.10,350],[400,36.46,400],[500,38.95,500],[600,40.22,675],[700,41.85,675],[1e12,47.20,675]].find(x=>u<=x[0]);energy=u*s[1];fc=s[2]}
+  fc*=kw;
+  const duty=(energy+fc)*.015,gst=Math.max(0,energy+fc+fpa+duty)*.18,total=energy+fc+fpa+duty+gst;
+  const rows=[["Bijli ki qeemat",energy],["Fixed charges",fc],["FPA / adjustment",fpa],["Electricity duty 1.5%",duty],["GST 18%",gst],["Andazan total",total]];
+  $("bres").innerHTML=`<p style="margin-top:14px"><b>${esc($("disco").value)}</b> ${esc($("who").value)}<br>${u} units, ${prot?"Protected":"Unprotected"}, ${new Date().toLocaleDateString("en-GB")}</p><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${rs(r[1])}</td></tr>`).join("")}</table>`;
+}
+
+let R=load("pt_live",null);
+async function getJSON(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw 0;return r.json()}
+async function rates(){
+  $("gst").textContent="Rate aa raha hai…";
+  try{
+    const [g,f]=await Promise.all([getJSON("https://api.gold-api.com/price/XAU"),getJSON("https://open.er-api.com/v6/latest/USD")]);
+    if(!(g.price>0&&f.rates.PKR>0))throw 0;
+    R={oz:g.price,pkr:f.rates.PKR,at:Date.now()};save("pt_live",R);
+    $("gst").textContent="Live rate, "+new Date(R.at).toLocaleString("en-PK");
+  }catch(e){
+    $("gst").textContent=R?"Naya rate nahi mila. Purana rate dikha rahe hain: "+new Date(R.at).toLocaleString("en-PK"):"Rate nahi mila. Internet check karke refresh karein.";
   }
+  gold();
+}
+function gold(){
+  save("pt_prem",+$("prem").value||0);
+  if(!R){$("gres").innerHTML="";return}
+  const tola=R.oz*R.pkr*(11.6638/31.1035)+(+$("prem").value||0),q=+$("qty").value||0,d=+$("usd").value||0;
+  $("gres").innerHTML=stat(rs(tola),"24K per tola")+stat(rs(tola*22/24),"22K per tola")+stat(rs(tola*10/11.6638),"24K 10 gram")+stat(rs(tola*q),q+" tola 24K")+stat("Rs "+R.pkr.toFixed(2),"1 USD")+stat(rs(d*R.pkr),d+" USD");
+}
 
-  function escapeHTML(str) {
-    return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-  }
+async function speed(){
+  const base="https://speed.cloudflare.com/__down?bytes=";
+  const get=async n=>{const r=await fetch(base+n+"&t="+Math.random(),{cache:"no-store"});if(!r.ok)throw 0;return r.arrayBuffer()};
+  $("sbtn").disabled=true;$("sst").textContent="Test chal raha hai…";$("ping").textContent=$("down").textContent="--";
+  try{
+    await get(0);const p=[];
+    for(let i=0;i<5;i++){const a=performance.now();await get(0);p.push(performance.now()-a)}
+    $("ping").textContent=Math.round(p.sort((a,b)=>a-b)[2]);
+    let bytes=0;const a=performance.now();
+    do{await Promise.all([get(1e6),get(1e6)]);bytes+=2e6}while(bytes<1e7&&performance.now()-a<8000);
+    $("down").textContent=(bytes*8/1e6/((performance.now()-a)/1000)).toFixed(1);
+    $("sst").textContent="Test mukammal.";
+  }catch(e){$("sst").textContent="Test nahi ho saka. Internet ya ad-blocker check karein."}
+  $("sbtn").disabled=false;
+}
 
-  function applyTheme(t) {
-    document.documentElement.style.setProperty("--primary", t.color);
-    document.documentElement.style.setProperty("--primary-dark", t.dark);
-    document.getElementById("themeLabel").textContent = "Theme: " + t.name;
-  }
+function age(){
+  const v=$("dob").value;if(!v)return;
+  const [y,m,d]=v.split("-").map(Number),n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate()),dob=new Date(y,m-1,d);
+  if(dob>today){$("ares").innerHTML="<p>Date of birth aaj se pehle ki honi chahiye.</p>";return}
+  const addM=k=>{const x=new Date(y,m-1+k,1);x.setDate(Math.min(d,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+  let months=(today.getFullYear()-y)*12+today.getMonth()-(m-1);
+  if(addM(months)>today)months--;
+  const days=Math.round((today-addM(months))/864e5);
+  let next=addM((today.getFullYear()-y)*12);
+  if(next<today)next=addM((today.getFullYear()-y+1)*12);
+  const left=Math.round((next-today)/864e5);
+  $("ares").innerHTML=stat(Math.floor(months/12),"Saal")+stat(months%12,"Mahine")+stat(days,"Din")+stat(left?left+" din":"Aaj!","Agli salgirah")+stat(Math.round((today-dob)/864e5).toLocaleString(),"Kul din");
+}
 
-  function randomTheme() {
-    const keys = Object.keys(TOOL_THEMES);
-    applyTheme(TOOL_THEMES[keys[Math.floor(Math.random() * keys.length)]]);
-  }
+const w=s=>s.replace(/([\\;,:"])/g,"\\$1");
+function qr(){
+  const wifi=$("mode").value==="w";$("fw").style.display=wifi?"grid":"none";$("ft").style.display=wifi?"none":"block";$("qr").innerHTML="";
+  const sec=$("sec").value,text=wifi?($("ssid").value?`WIFI:T:${sec};S:${w($("ssid").value)};${sec==="nopass"?"":"P:"+w($("pass").value)+";"};`:""):$("qtext").value.trim();
+  if(!text){$("qr").style.display="none";return}
+  $("qr").style.display="block";
+  try{new QRCode($("qr"),{text,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}
+  catch(e){$("qr").textContent="QR nahi ban saka. Text chhota karein ya internet check karein."}
+}
+function dl(){
+  const c=$("qr").querySelector("canvas");if(!c)return;
+  const o=document.createElement("canvas");o.width=o.height=260;const x=o.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,260,260);x.drawImage(c,20,20);
+  const a=document.createElement("a");a.href=o.toDataURL();a.download="paktools-qr.png";a.click();
+}
 
-  function toggleDark() {
-    const html = document.documentElement;
-    const isDark = html.getAttribute("data-theme") === "dark";
-    html.setAttribute("data-theme", isDark ? "light" : "dark");
-    document.getElementById("darkBtn").textContent = isDark ? "Dark Mode" : "Light Mode";
-  }
-
-  function switchTool(key) {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tool === key));
-    document.querySelectorAll(".tool-panel").forEach(p => p.classList.remove("active"));
-    const panel = document.getElementById("panel-" + key);
-    if (panel) panel.classList.add("active");
-    if (TOOL_THEMES[key]) applyTheme(TOOL_THEMES[key]);
-    try { history.replaceState(null, "", "#" + key); } catch (_) {}
-  }
-
-  function filterTabs(val) {
-    const q = val.toLowerCase().trim();
-    document.querySelectorAll("#tabNav .tab-btn").forEach(btn => {
-      const match = btn.textContent.toLowerCase().includes(q) || btn.dataset.tool.includes(q);
-      btn.style.display = match ? "inline-block" : "none";
-    });
-  }
-
-  function shareTool(key) {
-    const url = location.origin + location.pathname + "#" + key;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(() => showToast("Link copied")).catch(() => showToast(url));
-    } else {
-      showToast(url);
-    }
-  }
-
-  // 1. COURIER
-  const COURIER_URLS = {
-    tcs: id => "https://www.tcsexpress.com/track/" + encodeURIComponent(id),
-    leopards: id => "https://www.leopardscourier.com/leopards-tracking?track=" + encodeURIComponent(id),
-    postex: id => "https://postex.pk/tracking?cn=" + encodeURIComponent(id),
-    mnp: id => "https://www.mulphilog.com/tracking/" + encodeURIComponent(id),
-    trax: id => "https://sonic.pk/tracking?tracking_number=" + encodeURIComponent(id),
-    pakpost: id => "https://ep.gov.pk/track.asp?id=" + encodeURIComponent(id)
-  };
-
-  function trackCourier() {
-    const courier = document.getElementById("courierSelect").value;
-    const id = document.getElementById("trackingInput").value.trim();
-    const box = document.getElementById("courierResult");
-    if (!id) {
-      box.style.display = "block";
-      box.innerHTML = "<strong>Pehle valid tracking number enter karein.</strong>";
-      return;
-    }
-    const url = COURIER_URLS[courier](id);
-    navigator.clipboard?.writeText(id).catch(() => {});
-    try {
-      let hist = JSON.parse(localStorage.getItem("pt_tracks") || "[]");
-      hist = [{ courier, id }, ...hist.filter(h => h.id !== id)].slice(0, 6);
-      localStorage.setItem("pt_tracks", JSON.stringify(hist));
-    } catch (_) {}
-    renderHistory();
-    box.style.display = "block";
-    box.innerHTML = `Tracking number <strong>${escapeHTML(id)}</strong> copied! <br><a href="${url}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700;">Open Official ${escapeHTML(courier.toUpperCase())} Tracking Page &rarr;</a>`;
-    window.open(url, "_blank", "noopener");
-  }
-
-  function copyTracking() {
-    const id = document.getElementById("trackingInput").value.trim();
-    if (!id) return showToast("Pehle tracking number likhein");
-    navigator.clipboard?.writeText(id).then(() => showToast("Copied: " + id)).catch(() => showToast(id));
-  }
-
-  function renderHistory() {
-    const ul = document.getElementById("trackHistory");
-    let hist = [];
-    try { hist = JSON.parse(localStorage.getItem("pt_tracks") || "[]"); } catch (_) {}
-    ul.innerHTML = "";
-    hist.forEach(h => {
-      const li = document.createElement("li");
-      li.className = "history-item";
-      li.textContent = `${String(h.courier).toUpperCase()}: ${h.id}`;
-      li.onclick = () => {
-        document.getElementById("courierSelect").value = h.courier;
-        document.getElementById("trackingInput").value = h.id;
-      };
-      ul.appendChild(li);
-    });
-  }
-
-  // 2. SALARY TAX
-  function calcTax() {
-    const monthly = Math.max(0, Number(document.getElementById("monthlySalary").value) || 0);
-    const annual = monthly * 12;
-    let annualTax = 0;
-    if (annual <= 600000) annualTax = 0;
-    else if (annual <= 1200000) annualTax = (annual - 600000) * 0.05;
-    else if (annual <= 2200000) annualTax = 30000 + (annual - 1200000) * 0.15;
-    else if (annual <= 3200000) annualTax = 180000 + (annual - 2200000) * 0.25;
-    else if (annual <= 4100000) annualTax = 430000 + (annual - 3200000) * 0.30;
-    else annualTax = 700000 + (annual - 4100000) * 0.35;
-
-    const monthlyTax = annualTax / 12;
-    const netMonthly = monthly - monthlyTax;
-    document.getElementById("taxResults").innerHTML = `
-      <div class="stat"><div class="val">Rs ${Math.round(monthlyTax).toLocaleString()}</div><div class="lbl">Monthly Tax</div></div>
-      <div class="stat"><div class="val">Rs ${Math.round(netMonthly).toLocaleString()}</div><div class="lbl">Take-Home Monthly</div></div>
-      <div class="stat"><div class="val">Rs ${Math.round(annualTax).toLocaleString()}</div><div class="lbl">Annual Tax</div></div>
-      <div class="stat"><div class="val">Rs ${Math.round(annual).toLocaleString()}</div><div class="lbl">Annual Gross</div></div>
-    `;
-  }
-
-  // 3. BILL ESTIMATOR
-  function calcBill() {
-    const company = document.getElementById("billCompany").value;
-    const name = document.getElementById("billName").value.trim() || "Walk-in Customer";
-    const units = Math.max(0, Number(document.getElementById("billUnits").value) || 0);
-    const extraTax = Math.max(0, Number(document.getElementById("billTax").value) || 0);
-
-    let energyCost = 0;
-    if (units <= 100) energyCost = units * 16.48;
-    else if (units <= 200) energyCost = 100 * 16.48 + (units - 100) * 22.95;
-    else if (units <= 300) energyCost = 100 * 16.48 + 100 * 22.95 + (units - 200) * 27.14;
-    else energyCost = 100 * 16.48 + 100 * 22.95 + 100 * 27.14 + (units - 300) * 35.50;
-
-    const gst = energyCost * 0.18;
-    const total = energyCost + gst + extraTax;
-    const dateStr = new Date().toLocaleDateString("en-PK");
-
-    document.getElementById("billReceipt").innerHTML = `
-      <div style="border-bottom:1.5px dashed var(--border); padding-bottom:10px; margin-bottom:10px; display:flex; justify-content:space-between; gap:10px;">
-        <div><strong>${escapeHTML(company)}</strong><br><small>Customer: ${escapeHTML(name)}</small></div>
-        <div style="text-align:right;"><small>Date: ${escapeHTML(dateStr)}</small><br><small>Units: ${units} kWh</small></div>
-      </div>
-      <div style="display:flex; justify-content:space-between; margin:6px 0;"><span>Energy Charges</span><strong>Rs ${Math.round(energyCost).toLocaleString()}</strong></div>
-      <div style="display:flex; justify-content:space-between; margin:6px 0;"><span>GST (18%)</span><strong>Rs ${Math.round(gst).toLocaleString()}</strong></div>
-      <div style="display:flex; justify-content:space-between; margin:6px 0;"><span>Extra Taxes / FPA</span><strong>Rs ${Math.round(extraTax).toLocaleString()}</strong></div>
-      <div style="border-top:2px solid var(--primary); margin-top:10px; padding-top:10px; display:flex; justify-content:space-between; font-size:1.2rem;">
-        <strong>Estimated Total Payable</strong>
-        <strong style="color:var(--primary);">Rs ${Math.round(total).toLocaleString()}</strong>
-      </div>
-    `;
-  }
-
-  // 4. GOLD & CURRENCY
-  function recalcGold() {
-    const usd = Number(document.getElementById("usdRate").value) || 0;
-    const tola = Number(document.getElementById("goldTola").value) || 0;
-    const usdAmt = Number(document.getElementById("usdAmount").value) || 0;
-    const qty = Number(document.getElementById("goldQty").value) || 0;
-    const perGram = tola / 11.664;
-    const tola22k = tola * (22 / 24);
-
-    try { localStorage.setItem("pt_rates", JSON.stringify({ usd, tola })); } catch (_) {}
-    document.getElementById("goldResults").innerHTML = `
-      <div class="stat"><div class="val">Rs ${Math.round(usdAmt * usd).toLocaleString()}</div><div class="lbl">${usdAmt} USD in PKR</div></div>
-      <div class="stat"><div class="val">Rs ${Math.round(qty * tola).toLocaleString()}</div><div class="lbl">${qty} Tola (24K)</div></div>
-      <div class="stat"><div class="val">Rs ${Math.round(perGram).toLocaleString()}</div><div class="lbl">1 Gram (24K)</div></div>
-      <div class="stat"><div class="val">Rs ${Math.round(tola22k).toLocaleString()}</div><div class="lbl">1 Tola (22K)</div></div>
-    `;
-  }
-
-  async function fetchLiveRates() {
-    const st = document.getElementById("rateStatus");
-    st.textContent = "Fetching live USD rate...";
-    try {
-      const res = await fetch("https://open.er-api.com/v6/latest/USD");
-      const data = await res.json();
-      if (data && data.rates && data.rates.PKR) {
-        document.getElementById("usdRate").value = Number(data.rates.PKR).toFixed(2);
-        recalcGold();
-        st.textContent = "Live USD/PKR updated!";
-      } else {
-        st.textContent = "Could not fetch live rate; manual values active.";
-      }
-    } catch (_) {
-      st.textContent = "Offline / blocked — using saved manual rates.";
-    }
-  }
-
-  // 5. WIFI SPEED TEST (Warm-up + Accurate Ping & Download)
-  async function runSpeedTest() {
-    const btn = document.getElementById("speedBtn");
-    const st = document.getElementById("speedStatus");
-    btn.disabled = true;
-    document.getElementById("pingVal").textContent = "--";
-    document.getElementById("downVal").textContent = "--";
-    document.getElementById("qualityVal").textContent = "--";
-
-    try {
-      st.textContent = "Connecting to Cloudflare...";
-      await fetch("https://speed.cloudflare.com/__down?bytes=0&t=" + Date.now(), { cache: "no-store" });
-
-      st.textContent = "Testing Ping...";
-      const pings = [];
-      for (let i = 0; i < 3; i++) {
-        const t0 = performance.now();
-        await fetch("https://speed.cloudflare.com/__down?bytes=0&t=" + Date.now() + "-" + i, { cache: "no-store" });
-        pings.push(performance.now() - t0);
-      }
-      const ping = Math.round(Math.min(...pings));
-      document.getElementById("pingVal").textContent = ping + " ms";
-
-      st.textContent = "Testing Download Speed...";
-      const chunk = 2000000;
-      const d0 = performance.now();
-      await Promise.all([
-        fetch("https://speed.cloudflare.com/__down?bytes=" + chunk + "&t=" + Date.now() + "-a", { cache: "no-store" }).then(r => r.arrayBuffer()),
-        fetch("https://speed.cloudflare.com/__down?bytes=" + chunk + "&t=" + Date.now() + "-b", { cache: "no-store" }).then(r => r.arrayBuffer())
-      ]);
-      const secs = Math.max(0.05, (performance.now() - d0) / 1000);
-      const mbps = ((chunk * 2 * 8) / (1000 * 1000) / secs).toFixed(2);
-
-      document.getElementById("downVal").textContent = mbps;
-      let q = "Slow";
-      if (Number(mbps) >= 50) q = "Ultra Fast";
-      else if (Number(mbps) >= 20) q = "Fast (HD/4K)";
-      else if (Number(mbps) >= 8) q = "Good";
-      document.getElementById("qualityVal").textContent = q;
-      st.textContent = "Speed test completed!";
-    } catch (_) {
-      st.textContent = "Network blocked test request. Try disabling ad-blocker or checking internet.";
-    } finally {
-      btn.disabled = false;
-    }
-  }
-
-  // 6. AGE CALCULATOR
-  function calcAge() {
-    const val = document.getElementById("dobInput").value;
-    if (!val) return;
-    const dob = new Date(val + "T00:00:00");
-    const now = new Date();
-    let years = now.getFullYear() - dob.getFullYear();
-    let months = now.getMonth() - dob.getMonth();
-    let days = now.getDate() - dob.getDate();
-    if (days < 0) {
-      months--;
-      days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-    }
-    if (months < 0) { years--; months += 12; }
-    const totalDays = Math.max(0, Math.floor((now - dob) / (1000 * 60 * 60 * 24)));
-    let nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
-    if (nextBday < now) nextBday.setFullYear(now.getFullYear() + 1);
-    const daysToBday = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
-
-    document.getElementById("ageResults").innerHTML = `
-      <div class="stat"><div class="val">${years}</div><div class="lbl">Years</div></div>
-      <div class="stat"><div class="val">${months}</div><div class="lbl">Months</div></div>
-      <div class="stat"><div class="val">${days}</div><div class="lbl">Days</div></div>
-      <div class="stat"><div class="val">${daysToBday}d</div><div class="lbl">Next Birthday</div></div>
-      <div class="stat"><div class="val">${totalDays.toLocaleString()}</div><div class="lbl">Total Days Lived</div></div>
-    `;
-  }
-
-  // 7. QR GENERATOR
-  function makeQR() {
-    const wrap = document.getElementById("qrCanvasWrap");
-    const txt = document.getElementById("qrText").value.trim() || "https://paktools.pk";
-    wrap.innerHTML = "";
-    if (typeof QRCode === "function") {
-      new QRCode(wrap, { text: txt, width: 200, height: 200, colorDark: "#0f172a", colorLight: "#ffffff" });
-    } else {
-      wrap.textContent = "QR library failed to load.";
-    }
-  }
-  function downloadQR() {
-    const canvas = document.querySelector("#qrCanvasWrap canvas");
-    if (!canvas) return showToast("Pehle QR code generate karein");
-    const a = document.createElement("a");
-    a.download = "paktools-qr.png";
-    a.href = canvas.toDataURL("image/png");
-    a.click();
-  }
-
-  // 8. AI ASSISTANT
-  function answerAssistant() {
-    const q = document.getElementById("aiPrompt").value.toLowerCase();
-    let reply = "Aap Courier Tracking se parcel track kar sakte hain, Salary Tax calculate karein, ya Bill Estimator se PDF print nikaal sakte hain.";
-    if (q.includes("tcs") || q.includes("track") || q.includes("leopard") || q.includes("postex")) {
-      reply = "Courier Tracking tab mein company select karein, tracking number daalein, aur 'Track Package' button dabayein — official portal khul jayega!";
-    } else if (q.includes("bill") || q.includes("print") || q.includes("bijli") || q.includes("mepco")) {
-      reply = "Bill Estimator & Print tab mein units likhein aur 'Print / Save PDF' par click karein.";
-    } else if (q.includes("gold") || q.includes("usd") || q.includes("dollar") || q.includes("rate")) {
-      reply = "Gold & Currency tab mein 'Fetch Live Rates' dabayein ya apna custom rate enter karein.";
-    } else if (q.includes("wifi") || q.includes("speed") || q.includes("internet")) {
-      reply = "WiFi Speed Test tab mein 'Start Speed Test' dabayein — Cloudflare CDN se live Ping aur Mbps milenge.";
-    } else if (q.includes("tax") || q.includes("salary")) {
-      reply = "Salary Tax tab mein apni monthly gross salary daalein, monthly aur annual tax foran calculate ho jayega.";
-    }
-    document.getElementById("aiResult").textContent = reply;
-  }
-
-  // INIT
-  renderHistory();
-  calcTax();
-  calcBill();
-  try {
-    const savedRates = JSON.parse(localStorage.getItem("pt_rates") || "null");
-    if (savedRates && savedRates.usd && savedRates.tola) {
-      document.getElementById("usdRate").value = savedRates.usd;
-      document.getElementById("goldTola").value = savedRates.tola;
-    }
-  } catch (_) {}
-  recalcGold();
-  calcAge();
-  makeQR();
-  if (location.hash) {
-    const k = location.hash.replace("#", "");
-    if (TOOL_THEMES[k]) switchTool(k);
-  }
+document.documentElement.dataset.theme=load("pt_theme","light");
+$("prem").value=load("pt_prem",0);
+$("qtext").value=location.origin+location.pathname;
+hist();tax();bill();age();qr();
+show(location.hash.slice(1)==="qr"?"qrt":location.hash.slice(1));
+rates();setInterval(rates,36e5);
 </script>
 </body>
 </html>
